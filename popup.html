@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { font: 13px/1.45 system-ui, Segoe UI, Arial, sans-serif; width: 360px; margin: 0; padding: 14px; color: #1c1c1c; }
+    h1 { font-size: 15px; margin: 0 0 2px; }
+    .sub { color: #666; font-size: 11px; margin-bottom: 10px; }
+    button { width: 100%; padding: 9px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; margin-top: 8px; }
+    button.secondary { background: #e5e7eb; color: #111; }
+    button:disabled { opacity: .55; cursor: default; }
+    textarea { width: 100%; box-sizing: border-box; height: 70px; margin-top: 8px; font: 12px monospace; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px; resize: vertical; }
+    .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+    .row label { color: #555; font-size: 12px; }
+    .row input { width: 70px; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 5px; }
+    #dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #aaa; margin-right: 5px; vertical-align: middle; }
+    #status { margin-top: 10px; font-size: 12px; white-space: pre-wrap; }
+    #result { margin-top: 10px; font-size: 12px; background: #f4f6fb; border-radius: 6px; padding: 8px; display: none; }
+    #result b { color: #111; }
+    code { background: #eef; padding: 1px 4px; border-radius: 4px; word-break: break-all; }
+    .err { color: #b91c1c; }
+    .ok { color: #166534; }
+  </style>
+</head>
+<body>
+  <h1>JobFlow</h1>
+  <div class="sub"><span id="dot"></span><span id="server">checking local engine…</span></div>
+
+  <button id="gen">Generate from this page</button>
+  <textarea id="jd" placeholder="…or paste a job description here"></textarea>
+  <button id="genPaste" class="secondary">Generate from pasted text</button>
+
+  <div class="row">
+    <label for="port">Engine port</label>
+    <input id="port" type="number" value="8765" />
+    <span class="sub" style="margin:0">127.0.0.1 only</span>
+  </div>
+
+  <div id="status"></div>
+  <div id="result"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
